@@ -180,8 +180,9 @@ export default async function Home() {
           Support a fundraiser
         </h2>
         <p className="mt-1 text-sm text-neutral-500">
-          Donate straight to a fundraiser&apos;s student assistance pool, helping cover the gap
-          for a student whose family can&apos;t fully cover their book fair purchase.
+          Donate straight to a fundraiser&apos;s assistance pool — every dollar counts toward the
+          organization&apos;s fundraiser goal, and helps cover the gap for a student whose family
+          can&apos;t fully cover their book fair purchase.
         </p>
         {activeFundraisers.length > 0 ? (
           <div className="mt-6 flex snap-x gap-4 overflow-x-auto pb-2">
