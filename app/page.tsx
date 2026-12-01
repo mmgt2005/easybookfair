@@ -171,15 +171,19 @@ export default async function Home() {
         </p>
       </div>
 
-      {/* Support a fundraiser */}
-      {activeFundraisers.length > 0 && (
-        <div className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-12">
-          <h2 className="font-heading text-2xl font-extrabold text-neutral-900">
-            Support a fundraiser
-          </h2>
-          <p className="mt-1 text-sm text-neutral-500">
-            Click a fundraiser below to donate straight to its student assistance pool.
-          </p>
+      {/* Support a fundraiser — always rendered (like FEATURES/STEPS/
+          AUDIENCES below), not gated on activeFundraisers.length, so a
+          visitor still learns the pooled-donation feature exists even when
+          nothing happens to be active right now. */}
+      <div className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-12">
+        <h2 className="font-heading text-2xl font-extrabold text-neutral-900">
+          Support a fundraiser
+        </h2>
+        <p className="mt-1 text-sm text-neutral-500">
+          Donate straight to a fundraiser&apos;s student assistance pool, helping cover the gap
+          for a student whose family can&apos;t fully cover their book fair purchase.
+        </p>
+        {activeFundraisers.length > 0 ? (
           <div className="mt-6 flex snap-x gap-4 overflow-x-auto pb-2">
             {activeFundraisers.map((f) => {
               const pct = Math.min(
@@ -215,8 +219,17 @@ export default async function Home() {
               );
             })}
           </div>
-        </div>
-      )}
+        ) : (
+          <p className="mt-6 text-sm text-neutral-600">
+            No fundraiser is actively collecting pool donations right now — check back once one
+            opens, or{" "}
+            <Link href="/join" className="font-bold text-accent-600 hover:underline">
+              bring EasyBookFair to your own organization
+            </Link>
+            .
+          </p>
+        )}
+      </div>
 
       {/* Recent fundraiser results */}
       {closedFundraisers.length > 0 && (

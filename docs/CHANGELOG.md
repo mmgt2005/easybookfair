@@ -12,6 +12,14 @@ is still open — see `docs/spec.md`'s "Build plan" for the full phase list.
 
 ### Added
 
+- **"Support a fundraiser" is now always on the landing page** —
+  previously it disappeared entirely whenever no fundraiser happened
+  to be active, so a visitor could never learn the pooled student-
+  assistance-pool donation feature existed at all. It now always
+  renders with an explanation of the concept, falling back to a short
+  "nothing active right now" message (with a link to bring EasyBookFair
+  to your own organization) in place of the fundraiser cards when
+  there's genuinely nothing to show.
 - **Thermal receipt printer support** — the checkout screen's "Print
   receipt" now has a thermal (80mm roll) companion, a narrow
   chrome-free layout with its own `@page` sizing, for staff printing
